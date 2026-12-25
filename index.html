@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NYC Shot List field map</title>
+<meta name="description" content="A walking map for photographers: New York landmarks, historic districts and themed photo lists, with your location, real streets and what is under scaffolding.">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src blob: 'self'; child-src blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shot List">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18212d" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="data/places.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" role="application" aria-label="Street map of New York with places to photograph"></div>
+
+<header id="top">
+  <button type="button" id="pickList" aria-haspopup="dialog"><span id="listName">Everything nearby</span><span id="listSub">Loading places…</span></button>
+  <button type="button" id="menuBtn" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><i id="unsent" hidden></i></button>
+</header>
+
+<button type="button" id="locate" aria-label="Show where I am" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5 3.5 10.6l7.2 2.7 2.7 7.2z"/></svg></button>
+
+<section id="sheet" aria-label="Places">
+  <div id="grab"><button type="button" id="handle" aria-label="Show more or less of the list"></button><div id="head"></div></div>
+  <div id="body" tabindex="-1"></div>
+</section>
+
+<div id="modal" hidden><div id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"></div></div>
+<div id="toast" role="status" hidden></div>
+<noscript>This map needs JavaScript.</noscript>
+<script src="vendor/maplibre-gl.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
